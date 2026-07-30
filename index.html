@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Racer - Modern Endless Driving</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="screen">
+    <div class="loader-content">
+      <h1 class="glitch-title">SPEED RACER</h1>
+      <div class="spinner"></div>
+      <p>LOADING ENGINE...</p>
+    </div>
+  </div>
+
+  <!-- Background Animated Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="game-container">
+
+    <!-- Top Navigation / Global Controls -->
+    <header class="top-bar">
+      <button id="sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+      <div class="high-score-badge">BEST: <span id="top-high-score">0</span></div>
+    </header>
+
+    <!-- Home Screen -->
+    <section id="home-screen" class="screen active">
+      <div class="brand">
+        <h1 class="neon-title">SPEED RACER</h1>
+        <p class="tagline">ENDLESS HIGHWAY SURVIVAL</p>
+      </div>
+
+      <div class="difficulty-selector">
+        <label>DIFFICULTY:</label>
+        <div class="diff-buttons">
+          <button class="diff-btn" data-diff="easy">EASY</button>
+          <button class="diff-btn active" data-diff="medium">MEDIUM</button>
+          <button class="diff-btn" data-diff="hard">HARD</button>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button id="play-btn" class="neon-btn glow-green">PLAY GAME</button>
+      </div>
+
+      <div class="controls-guide">
+        <p>🎮 <b>PC:</b> Arrow Keys / A & D to Steer | Space for Nitro</p>
+        <p>📱 <b>Mobile:</b> On-screen Touch Controls</p>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen">
+      <!-- HUD Dashboard -->
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span id="score-display" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">COINS</span>
+          <span id="coin-display" class="hud-value">🪙 0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">SPEED</span>
+          <span id="speed-display" class="hud-value">0 KM/H</span>
+        </div>
+        <button id="pause-btn" class="icon-btn">⏸️</button>
+      </div>
+
+      <!-- Active Power-up Indicator -->
+      <div id="powerup-status" class="powerup-badge hidden">🛡️ SHIELD ACTIVE</div>
+
+      <!-- Main Game Canvas -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- On-Screen Mobile Controls -->
+      <div class="mobile-controls">
+        <button id="btn-left" class="touch-btn">◀</button>
+        <button id="btn-nitro" class="touch-btn nitro-btn">⚡ NITRO</button>
+        <button id="btn-right" class="touch-btn">▶</button>
+      </div>
+
+      <!-- Countdown Overlay -->
+      <div id="countdown-overlay" class="overlay hidden">
+        <span id="countdown-text">3</span>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <h2>GAME PAUSED</h2>
+        <button id="resume-btn" class="neon-btn glow-blue">RESUME</button>
+        <button id="pause-home-btn" class="neon-btn glow-red">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="gameover-screen" class="screen">
+      <h1 class="neon-title red-glow">GAME OVER</h1>
+      
+      <div class="stats-card">
+        <div class="stat-row">
+          <span>FINAL SCORE</span>
+          <span id="final-score">0</span>
+        </div>
+        <div class="stat-row">
+          <span>COINS COLLECTED</span>
+          <span id="final-coins">0</span>
+        </div>
+        <div class="stat-row highlight">
+          <span>BEST SCORE</span>
+          <span id="best-score">0</span>
+        </div>
+      </div>
+
+      <div class="gameover-actions">
+        <button id="restart-btn" class="neon-btn glow-green">RESTART</button>
+        <button id="home-btn" class="neon-btn glow-blue">HOME</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
